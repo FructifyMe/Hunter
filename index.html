@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNT Checklist for Hunter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .container { box-shadow: none; max-width: 100%; }
+            input[type="text"], textarea { border: none; border-bottom: 1px solid #ccc; resize: none; overflow: visible; }
+        }
+        .checkbox-wrapper input:checked + div {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+            text-decoration: line-through;
+            text-decoration-color: #93c5fd;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+
+    <div class="max-w-3xl mx-auto bg-white min-h-screen md:min-h-0 md:my-8 shadow-xl md:rounded-xl overflow-hidden">
+        
+        <!-- Header -->
+        <header class="bg-slate-800 text-white p-6 sticky top-0 z-10 shadow-md">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold">Trust Planning: Hunter</h1>
+                    <p class="text-slate-300 text-sm mt-1">Special Needs Trust Preparation</p>
+                </div>
+                <button onclick="window.print()" class="no-print bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-medium transition shadow">
+                    <i class="fas fa-print mr-2"></i> Print
+                </button>
+            </div>
+        </header>
+
+        <main class="p-4 md:p-8 space-y-8">
+
+            <!-- Intro -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded text-sm text-blue-800">
+                <p><strong>Goal for today:</strong> Establish a clear picture of Hunter’s situation, your finances, and estate goals. Fill out what you can; don't worry if you don't have every document today.</p>
+            </div>
+
+            <!-- SECTION 1: DOCUMENTS -->
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="bg-blue-100 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"><i class="fas fa-file-medical"></i></span>
+                    Hunter's Documents
+                </h2>
+                <div class="space-y-2">
+                    <!-- Checklist Items -->
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Gov ID & Social Security #</span>
+                                <p class="text-xs text-slate-500">Photo ID, SSN Card</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Disability/Medical Documentation</span>
+                                <p class="text-xs text-slate-500">Diagnosis letters, neuro/psych evals, IEPs/504s</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Benefit Award Letters</span>
+                                <p class="text-xs text-slate-500">SSI/SSDI award letters showing current amounts</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Health Insurance Cards</span>
+                                <p class="text-xs text-slate-500">Medicaid/MassHealth, Medicare cards/eligibility notices</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- SECTION 2: LEGAL & FINANCIAL -->
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="bg-emerald-100 text-emerald-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"><i class="fas fa-folder-open"></i></span>
+                    Legal & Financial Structure
+                </h2>
+                <div class="space-y-2">
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Existing Estate Docs</span>
+                                <p class="text-xs text-slate-500">Current wills, trusts, POAs, Health Care Proxies (yours & Hunter's)</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Court Orders</span>
+                                <p class="text-xs text-slate-500">Guardianship orders, Divorce decree, Child Support orders</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Financial Statements</span>
+                                <p class="text-xs text-slate-500">Recent statements: Bank, Brokerage, Retirement (401k/IRA)</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-wrapper cursor-pointer block group">
+                        <input type="checkbox" class="hidden" onchange="saveState()">
+                        <div class="p-3 border rounded-lg hover:bg-slate-50 transition flex items-start">
+                            <i class="far fa-square group-hover:hidden text-slate-400 mt-1 mr-3 text-lg"></i>
+                            <i class="far fa-check-square hidden group-hover:block text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <span class="font-medium">Life Insurance & Deeds</span>
+                                <p class="text-xs text-slate-500">Policy numbers/Death benefits, Real Estate Deeds</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- SECTION 3: KEY PEOPLE -->
+            <section class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"><i class="fas fa-users"></i></span>
+                    Key People & Roles
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Proposed Trustees (Who manages the money?)</label>
+                        <textarea oninput="saveState()" id="trustees" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows="2" placeholder="Primary: Name... &#10;Backup: Name..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Guardians / Caregivers (Who looks after Hunter?)</label>
+                        <textarea oninput="saveState()" id="guardians" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows="2" placeholder="Primary: Name... &#10;Backup: Name..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: LETTER OF INTENT -->
+            <section class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="bg-orange-100 text-orange-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"><i class="fas fa-heart"></i></span>
+                    Hunter's Life ("Letter of Intent")
+                </h2>
+                <p class="text-xs text-slate-500 mb-3 italic">Brief notes on his day-to-day life to guide the trustee.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Living Situation & Support Needs</label>
+                        <textarea oninput="saveState()" id="living" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" rows="2" placeholder="Where does he live? What can he do independently?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Hopes for the Trust</label>
+                        <textarea oninput="saveState()" id="hopes" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" rows="2" placeholder="What should this money provide? (e.g., travel, electronics, better housing, hobbies)"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: QUESTIONS -->
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="bg-red-100 text-red-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm"><i class="fas fa-question"></i></span>
+                    Questions for the Attorney
+                </h2>
+                <textarea oninput="saveState()" id="questions" class="w-full p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none shadow-sm" rows="4" placeholder="e.g., How do I protect his SSI? Can I use Life Insurance to fund this? Who should be trustee?"></textarea>
+            </section>
+
+        </main>
+
+        <footer class="p-6 bg-slate-800 text-slate-400 text-sm flex justify-between items-center no-print">
+            <span>Progress saves automatically.</span>
+            <button onclick="clearForm()" class="text-slate-300 hover:text-white underline">Clear All</button>
+        </footer>
+    </div>
+
+    <script>
+        // Simple script to save inputs to localStorage so data isn't lost on reload
+        
+        function saveState() {
+            // Save Checkboxes
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkboxStates = [];
+            checkboxes.forEach((cb, index) => {
+                checkboxStates.push(cb.checked);
+            });
+            localStorage.setItem('hunterChecklist_cb', JSON.stringify(checkboxStates));
+
+            // Save Text Areas
+            const textareas = document.querySelectorAll('textarea');
+            const textStates = {};
+            textareas.forEach(ta => {
+                textStates[ta.id] = ta.value;
+            });
+            localStorage.setItem('hunterChecklist_txt', JSON.stringify(textStates));
+        }
+
+        function loadState() {
+            // Load Checkboxes
+            const storedCb = JSON.parse(localStorage.getItem('hunterChecklist_cb'));
+            if (storedCb) {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach((cb, index) => {
+                    if (storedCb[index]) cb.checked = true;
+                });
+            }
+
+            // Load Text Areas
+            const storedTxt = JSON.parse(localStorage.getItem('hunterChecklist_txt'));
+            if (storedTxt) {
+                for (const [id, value] of Object.entries(storedTxt)) {
+                    const el = document.getElementById(id);
+                    if (el) el.value = value;
+                }
+            }
+        }
+
+        function clearForm() {
+            if(confirm("Are you sure you want to clear all your entries?")) {
+                localStorage.removeItem('hunterChecklist_cb');
+                localStorage.removeItem('hunterChecklist_txt');
+                location.reload();
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', loadState);
+    </script>
+</body>
+</html>
